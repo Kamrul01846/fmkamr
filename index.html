@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Radio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        /* --- General Styles & Variables --- */
+        :root {
+            --primary-bg: #121212; /* Darkest background */
+            --secondary-bg: #1e1e1e; /* Card/section background */
+            --accent-color: #00bcd4; /* Bright cyan for accents */
+            --text-color: #e0e0e0; /* Light gray for main text */
+            --subtle-text: #a0a0a0; /* Dimmer text for secondary info */
+            --border-color: #333; /* Darker border */
+            --active-item-bg: #004d55; /* Background for active list item */
+            --hover-bg: #2a2a2a; /* General hover background */
+            --button-primary-bg: #00bcd4;
+            --button-primary-hover: #0097a7;
+            --button-secondary-bg: #333;
+            --button-secondary-hover: #444;
+
+            --border-radius-main: 12px;
+            --border-radius-sm: 6px;
+            --shadow-light: 0 4px 8px rgba(0, 0, 0, 0.4);
+            --shadow-deep: 0 8px 16px rgba(0, 0, 0, 0.6);
+        }
+
+        /* --- Global Reset & Body --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: var(--primary-bg);
+            color: var(--text-color);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+            /* Subtle Background Animation */
+            background-image: linear-gradient(135deg, #121212, #242424, #121212);
+            background-size: 200% 200%; /* Make gradient larger than viewport */
+            animation: gradientShift 30s ease infinite alternate; /* Slow, gentle shift */
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 0%; }
+            100% { background-position: 100% 100%; }
+        }
+
+        /* --- Header --- */
+        header {
+            background-color: var(--secondary-bg);
+            padding: 1.5rem 1rem;
+            text-align: center;
+            box-shadow: var(--shadow-light);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom-left-radius: var(--border-radius-main);
+            border-bottom-right-radius: var(--border-radius-main);
+        }
+
+        header h1 {
+            font-family: 'Roboto', sans-serif;
+            font-size: 2.5rem;
+            color: var(--accent-color);
+            margin-bottom: 0.5rem;
+            text-shadow: 0 0 5px rgba(0, 188, 212, 0.5);
+            letter-spacing: 1px;
+        }
+
+        header p {
+            font-size: 1rem;
+            color: var(--subtle-text);
+        }
+
+        /* --- Main Content Area --- */
+        main {
+            flex-grow: 1;
+            padding: 1.5rem 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            max-width: 900px;
+            margin: 1.5rem auto;
+            width: 100%;
+        }
+
+        /* --- Search Bar Section (always visible) --- */
+        .search-bar-container {
+            background-color: var(--secondary-bg);
+            padding: 1.5rem;
+            border-radius: var(--border-radius-main);
+            box-shadow: var(--shadow-light);
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* --- General Input & Button Styling --- */
+        input[type="text"],
+        input[type="range"],
+        button {
+            padding: 0.8rem 1.2rem;
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius-sm);
+            background-color: var(--primary-bg);
+            color: var(--text-color);
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        input[type="text"]::placeholder {
+            color: var(--subtle-text);
+        }
+
+        input[type="text"]:focus {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 2px rgba(0, 188, 212, 0.3);
+        }
+
+        button {
+            background-color: var(--button-primary-bg);
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        button:hover:not(:disabled) {
+            background-color: var(--button-primary-hover);
+            transform: translateY(-2px);
+        }
+
+        button:disabled {
+            background-color: #555;
+            cursor: not-allowed;
+            opacity: 0.7;
+            transform: none;
+        }
+
+        /* Specific search bar elements */
+        .search-bar-container input[type="text"] {
+            flex-grow: 1;
+            min-width: 180px;
+        }
+
+        .search-bar-container button {
+            flex-shrink: 0;
+            min-width: 120px;
+        }
+
+
+        /* --- Section Toggles (Tabs for content areas) --- */
+        .section-toggle-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 0.5rem; /* Closer to the content sections */
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .section-toggle-buttons button {
+            flex: 1;
+            min-width: 100px;
+            padding: 0.8rem 1rem;
+            background-color: var(--button-secondary-bg);
+            color: var(--text-color);
+            border: none;
+            font-size: 0.95rem;
+            border-radius: var(--border-radius-sm);
+        }
+
+        .section-toggle-buttons button.active {
+            background-color: var(--accent-color);
+            color: white;
+        }
+
+        .section-toggle-buttons button:hover:not(.active) {
+            background-color: var(--button-secondary-hover);
+        }
+
+        /* --- Content Sections (tabbed below search bar) --- */
+        .content-section {
+            background-color: var(--secondary-bg);
+            padding: 1.5rem;
+            border-radius: var(--border-radius-main);
+            box-shadow: var(--shadow-light);
+            border: 1px solid var(--border-color);
+            /* Smooth section transition */
+            opacity: 1;
+            transform: translateY(0);
+            transition: opacity 0.4s ease-out, transform 0.4s ease-out;
+        }
+
+        .content-section.hidden {
+            opacity: 0;
+            transform: translateY(20px); /* Slide down slightly */
+            pointer-events: none; /* Prevent interaction when hidden */
+            height: 0;
+            padding: 0;
+            overflow: hidden;
+            margin: 0;
+            border: none;
+            box-shadow: none;
+        }
+
+        /* --- Scrollable List Containers --- */
+        .scrollable-list {
+            max-height: 400px;
+            overflow-y: auto;
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius-sm);
+            background-color: var(--primary-bg);
+            padding: 0.5rem;
+            margin-top: 1rem;
+            box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.5);
+        }
+
+        .scrollable-list::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .scrollable-list::-webkit-scrollbar-track {
+            background: #222;
+            border-radius: 10px;
+        }
+
+        .scrollable-list::-webkit-scrollbar-thumb {
+            background: var(--accent-color);
+            border-radius: 10px;
+        }
+
+        .scrollable-list::-webkit-scrollbar-thumb:hover {
+            background: var(--button-primary-hover);
+        }
+
+        /* --- Country List Section Specifics --- */
+        #countryFilterInput {
+            width: 100%;
+            margin-bottom: 0.8rem;
+        }
+
+        .country-item {
+            padding: 0.8rem 1rem;
+            border-bottom: 1px solid var(--border-color);
+            cursor: pointer;
+            transition: background-color 0.2s ease, opacity 0.3s ease, transform 0.3s ease; /* Animation for item entry */
+            font-size: 1rem;
+            opacity: 0; /* Initial state for entry animation */
+            transform: translateY(10px);
+        }
+        .country-item.loaded { /* Class added by JS after item is appended */
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .country-item:last-child {
+            border-bottom: none;
+        }
+
+        .country-item:hover {
+            background-color: var(--hover-bg);
+        }
+
+        /* --- Station List & Favorites List Item --- */
+        .station-item {
+            padding: 0.8rem 1rem;
+            border-bottom: 1px solid var(--border-color);
+            cursor: pointer;
+            transition: background-color 0.2s ease, opacity 0.3s ease, transform 0.3s ease; /* Animation for item entry */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            opacity: 0; /* Initial state for entry animation */
+            transform: translateY(10px);
+        }
+        .station-item.loaded { /* Class added by JS after item is appended */
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+
+        .station-item:last-child {
+            border-bottom: none;
+        }
+
+        .station-item:hover {
+            background-color: var(--hover-bg);
+        }
+
+        .station-item.active {
+            background-color: var(--active-item-bg);
+            border-left: 5px solid var(--accent-color);
+            padding-left: calc(1rem - 5px);
+            font-weight: 600;
+        }
+
+        .station-item h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.2rem;
+            color: var(--accent-color);
+        }
+
+        .station-item p {
+            font-size: 0.9rem;
+            color: var(--subtle-text);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* --- Messages (Loading, Empty, Error) --- */
+        .message {
+            text-align: center;
+            padding: 1rem;
+            color: var(--subtle-text);
+            font-style: italic;
+        }
+
+        .message.error {
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+
+        /* --- Loading Spinner --- */
+        .loading-spinner {
+            border: 4px solid rgba(255, 255, 255, 0.2);
+            border-top: 4px solid var(--accent-color);
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 2rem auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* --- Footer - Player Controls --- */
+        footer.player-footer {
+            background-color: var(--secondary-bg);
+            padding: 1rem;
+            box-shadow: var(--shadow-light);
+            position: sticky;
+            bottom: 0;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.8rem;
+            z-index: 100;
+            border-top-left-radius: var(--border-radius-main);
+            border-top-right-radius: var(--border-radius-main);
+        }
+
+        #nowPlayingContainer {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0.6rem 1rem;
+            background-color: var(--primary-bg);
+            border-radius: var(--border-radius-sm);
+            width: calc(100% - 2rem);
+            max-width: 600px;
+            justify-content: space-between;
+            box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.4);
+            border: 1px solid var(--border-color);
+        }
+
+        #nowPlayingText {
+            flex-grow: 1;
+            text-align: left;
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+        }
+        #nowPlayingStation {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--accent-color);
+        }
+        #nowPlayingCountry {
+            font-size: 0.9rem;
+            color: var(--subtle-text);
+        }
+
+        #favoriteBtn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--subtle-text); /* Default color */
+            transition: transform 0.2s ease, color 0.2s ease;
+            padding: 0;
+            width: auto;
+            min-width: unset;
+        }
+
+        #favoriteBtn.favorited {
+            color: gold; /* Gold color when favorited */
+        }
+        #favoriteBtn:hover:not(:disabled) {
+            transform: scale(1.1);
+        }
+
+        .controls {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            width: calc(100% - 2rem);
+            max-width: 600px;
+            justify-content: center;
+        }
+
+        .controls button {
+            background-color: var(--button-primary-bg);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 55px;
+            height: 55px;
+            font-size: 1.8rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: var(--shadow-light);
+        }
+
+        .controls button:hover:not(:disabled) {
+            background-color: var(--button-primary-hover);
+            transform: scale(1.05);
+        }
+
+        #volumeSlider {
+            flex-grow: 1;
+            -webkit-appearance: none;
+            height: 8px;
+            background: var(--border-color);
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 0 5px;
+            box-shadow: inset 0 0 3px rgba(0, 0, 0, 0.5);
+        }
+
+        #volumeSlider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--accent-color);
+            cursor: grab;
+            box-shadow: 0 0 5px rgba(0, 188, 212, 0.5);
+            margin-top: -6px;
+        }
+        #volumeSlider::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--accent-color);
+            cursor: grab;
+            box-shadow: 0 0 5px rgba(0, 188, 212, 0.5);
+        }
+
+        #volumeIcon {
+            font-size: 1.5rem;
+            color: var(--text-color);
+        }
+
+        audio {
+            display: none; /* Controlled by custom UI */
+        }
+
+        /* --- Mobile Responsiveness --- */
+        @media (max-width: 768px) {
+            header {
+                padding: 1rem;
+            }
+            header h1 {
+                font-size: 2rem;
+            }
+            header p {
+                font-size: 0.85rem;
+            }
+            main {
+                padding: 1rem 0.8rem;
+                gap: 1rem;
+            }
+            .search-bar-container {
+                padding: 1.2rem;
+                border-radius: 10px;
+                flex-direction: column;
+                gap: 0.8rem;
+            }
+            .search-bar-container input[type="text"],
+            .search-bar-container button {
+                width: 100%;
+                min-width: unset;
+                padding: 0.7rem 1rem;
+                font-size: 0.95rem;
+            }
+            .section-toggle-buttons {
+                flex-direction: column;
+                gap: 8px;
+            }
+            .section-toggle-buttons button {
+                padding: 0.8rem;
+                font-size: 0.9rem;
+            }
+            .content-section {
+                padding: 1.2rem;
+                border-radius: 10px;
+            }
+            .scrollable-list {
+                max-height: 300px;
+                padding: 0.4rem;
+            }
+            .station-item, .country-item {
+                padding: 0.6rem 0.8rem;
+                font-size: 0.95rem;
+            }
+            .station-item h3 {
+                font-size: 1rem;
+            }
+            .station-item p {
+                font-size: 0.8rem;
+            }
+            footer.player-footer {
+                padding: 0.8rem;
+            }
+            #nowPlayingContainer {
+                padding: 0.5rem 0.8rem;
+                width: 100%;
+            }
+            #nowPlayingStation {
+                font-size: 1rem;
+            }
+            #nowPlayingCountry {
+                font-size: 0.8rem;
+            }
+            #favoriteBtn {
+                font-size: 1.3rem;
+            }
+            .controls {
+                gap: 0.8rem;
+            }
+            .controls button {
+                width: 45px;
+                height: 45px;
+                font-size: 1.5rem;
+            }
+            #volumeSlider {
+                width: calc(100% - 100px); /* Adjust to fit buttons */
+            }
+            #volumeIcon {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🎧 Global Radio</h1>
+        <p>Your World of Music</p>
+    </header>
+
+    <main>
+        <!-- Search Bar - Always Visible at the top of Main Content -->
+        <section class="search-bar-container">
+            <input type="text" id="countryInput" placeholder="Enter a country (e.g., USA, Germany)" list="countryDatalist">
+            <datalist id="countryDatalist"></datalist>
+            <button id="searchBtn">Search Stations</button>
+        </section>
+
+        <!-- Section Toggles (Tabs for content below search) -->
+        <div class="section-toggle-buttons">
+            <button id="showStationsResultsBtn" class="active">🎧 Stations</button>
+            <button id="showCountriesSectionBtn">🌎 Countries</button>
+            <button id="showFavoritesSectionBtn">⭐ Favorites</button>
+        </div>
+
+        <!-- Content Sections (Tabbed) -->
+        <section id="stationsResultsSection" class="content-section">
+            <div id="stationList" class="scrollable-list">
+                <p class="message">Search for stations above or explore countries below.</p>
+            </div>
+        </section>
+
+        <section id="countryListSection" class="content-section hidden">
+            <input type="text" id="countryFilterInput" placeholder="Filter countries...">
+            <div id="allCountriesList" class="scrollable-list">
+                <div class="loading-spinner"></div>
+                <p class="message">Loading countries...</p>
+            </div>
+        </section>
+
+        <section id="favoritesSection" class="content-section hidden">
+            <div id="favoriteStationsList" class="scrollable-list">
+                <p class="message" id="noFavoritesMessage">No favorite stations yet. Add some from the search results!</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="player-footer">
+        <div id="nowPlayingContainer">
+            <div id="nowPlayingText">
+                <span id="nowPlayingStation">Not playing.</span>
+                <span id="nowPlayingCountry"></span>
+            </div>
+            <button id="favoriteBtn" title="Add to Favorites" class="hidden">⭐</button>
+        </div>
+        <div class="controls">
+            <button id="playPauseBtn" disabled>▶️</button>
+            <input type="range" id="volumeSlider" min="0" max="1" step="0.05" value="0.7">
+            <span id="volumeIcon">🔊</span>
+        </div>
+        <audio id="audioPlayer" preload="none" playsinline webkit-playsinline></audio>
+    </footer>
+
+    <script>
+        const API_BASE_URL = 'https://de1.api.radio-browser.info/json/'; // Using a German mirror
+        const countryInput = document.getElementById('countryInput');
+        const searchBtn = document.getElementById('searchBtn');
+        const stationListDiv = document.getElementById('stationList'); // This is inside stationsResultsSection
+        const audioPlayer = document.getElementById('audioPlayer');
+        const nowPlayingStationEl = document.getElementById('nowPlayingStation');
+        const nowPlayingCountryEl = document.getElementById('nowPlayingCountry');
+        const playPauseBtn = document.getElementById('playPauseBtn');
+        const volumeSlider = document.getElementById('volumeSlider');
+        const volumeIcon = document.getElementById('volumeIcon');
+        const favoriteBtn = document.getElementById('favoriteBtn');
+        const countryDatalist = document.getElementById('countryDatalist');
+
+        // Tab buttons
+        const showStationsResultsBtn = document.getElementById('showStationsResultsBtn');
+        const showCountriesSectionBtn = document.getElementById('showCountriesSectionBtn');
+        const showFavoritesSectionBtn = document.getElementById('showFavoritesSectionBtn');
+
+        // Content sections
+        const stationsResultsSection = document.getElementById('stationsResultsSection');
+        const countryListSection = document.getElementById('countryListSection');
+        const favoritesSection = document.getElementById('favoritesSection');
+
+        const countryFilterInput = document.getElementById('countryFilterInput');
+        const allCountriesListDiv = document.getElementById('allCountriesList');
+        const favoriteStationsListDiv = document.getElementById('favoriteStationsList');
+        const noFavoritesMessage = document.getElementById('noFavoritesMessage');
+
+        let currentStation = null; // Object {url, name, country}
+        let isPlaying = false;
+        let allCountries = []; // Stores {name, stationcount} for datalist and country list
+        let favorites = []; // Stores {url, name, country}
+
+        // Enum-like for section names
+        const SECTIONS = {
+            STATIONS_RESULTS: 'stationsResultsSection',
+            COUNTRIES: 'countryListSection',
+            FAVORITES: 'favoritesSection'
+        };
+        let activeSection = SECTIONS.STATIONS_RESULTS; // Initial active section
+
+        // --- Utility Functions ---
+
+        /** Fetches JSON data from a given URL with error handling. */
+        async function fetchData(url) {
+            console.log(`[Fetch] Attempting to fetch from: ${url}`);
+            try {
+                const response = await fetch(url);
+                if (!response.ok) {
+                    console.error(`[Fetch Error] HTTP status: ${response.status}, URL: ${url}`);
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                const data = await response.json();
+                console.log(`[Fetch Success] Data received for ${url}:`, data);
+                return data;
+            } catch (error) {
+                console.error(`[Fetch Exception] Could not fetch ${url}:`, error);
+                // Display error in the relevant list/section if possible
+                if (activeSection === SECTIONS.STATIONS_RESULTS) {
+                    displayMessage(stationListDiv, `Error fetching data. Please check your internet connection or try again later.`, true);
+                } else if (activeSection === SECTIONS.COUNTRIES) {
+                    displayMessage(allCountriesListDiv, `Error loading countries. Please check your internet connection or try again later.`, true);
+                }
+                return [];
+            }
+        }
+
+        /** Shows/hides a loading spinner and message in a given element. */
+        function setLoading(element, isLoading, message = 'Loading...') {
+            if (isLoading) {
+                element.innerHTML = `<div class="loading-spinner"></div><p class="message">${message}</p>`;
+                element.classList.add('loading');
+            } else {
+                element.classList.remove('loading');
+            }
+        }
+
+        /** Displays a generic message in a given element. */
+        function displayMessage(element, message, isError = false) {
+            element.innerHTML = `<p class="message ${isError ? 'error' : ''}">${message}</p>`;
+        }
+
+        /** Formats a comma-separated string of tags. */
+        function formatTags(tags) {
+            return tags ? tags.split(',').map(tag => tag.trim()).join(', ') : 'No tags';
+        }
+
+        /** Toggles the visibility of different main content sections with animation. */
+        function toggleSection(sectionName) {
+            console.log(`[UI] Toggling section to: ${sectionName}`);
+            // Find currently active section and hide it with animation
+            const currentActiveSection = document.querySelector('.content-section:not(.hidden)');
+            if (currentActiveSection && currentActiveSection.id !== sectionName) { // Only hide if it's different
+                currentActiveSection.classList.add('hidden');
+                // Use a timeout to truly remove it from display after animation
+                setTimeout(() => {
+                    if (currentActiveSection) currentActiveSection.style.display = 'none';
+                }, 400); // Match CSS transition duration
+            }
+
+            // Deactivate all section toggle buttons
+            showStationsResultsBtn.classList.remove('active');
+            showCountriesSectionBtn.classList.remove('active');
+            showFavoritesSectionBtn.classList.remove('active');
+
+            // Show selected section and activate its button
+            let targetSection;
+            let targetButton;
+            switch (sectionName) {
+                case SECTIONS.STATIONS_RESULTS:
+                    targetSection = stationsResultsSection;
+                    targetButton = showStationsResultsBtn;
+                    break;
+                case SECTIONS.COUNTRIES:
+                    targetSection = countryListSection;
+                    targetButton = showCountriesSectionBtn;
+                    if (allCountries.length === 0) { // Load countries only once or if empty
+                        loadAllCountries();
+                    }
+                    break;
+                case SECTIONS.FAVORITES:
+                    targetSection = favoritesSection;
+                    targetButton = showFavoritesSectionBtn;
+                    renderFavorites(); // Always re-render favorites to show latest state
+                    break;
+            }
+
+            if (targetSection) {
+                targetSection.style.display = 'block'; // Make it block before removing 'hidden'
+                requestAnimationFrame(() => { // Ensure reflow before removing hidden class
+                    targetSection.classList.remove('hidden');
+                });
+                if (targetButton) targetButton.classList.add('active');
+            }
+            activeSection = sectionName;
+        }
+
+        // --- Radio Player Functions ---
+
+        /** Fetches and displays radio stations for the entered country. */
+        async function searchStations() {
+            const countryName = countryInput.value.trim();
+            console.log(`[Search] Initiating search for country: "${countryName}"`);
+            if (!countryName) {
+                displayMessage(stationListDiv, "Please enter a country name to search for stations.");
+                console.warn("[Search] Empty country name provided.");
+                return;
+            }
+
+            // Always switch to Stations tab when a search is initiated
+            toggleSection(SECTIONS.STATIONS_RESULTS);
+
+            setLoading(stationListDiv, true, `Searching for stations in ${countryName}...`);
+            searchBtn.disabled = true;
+
+            const stations = await fetchData(`${API_BASE_URL}stations/bycountry/${encodeURIComponent(countryName)}`);
+            console.log(`[Search] Received ${stations.length} stations for "${countryName}".`);
+
+            searchBtn.disabled = false;
+            setLoading(stationListDiv, false); // Remove loading spinner
+
+            stationListDiv.innerHTML = ''; // Clear previous list
+
+            if (stations.length === 0) {
+                displayMessage(stationListDiv, `No stations found for "${countryName}". Please try a different country or spelling.`);
+                return;
+            }
+
+            // Add items with a slight delay for staggered fade-in effect
+            stations.forEach((station, index) => {
+                const stationItem = document.createElement('div');
+                stationItem.className = 'station-item';
+                const stationData = {
+                    url: station.url_resolved || station.url, // Prefer resolved URL
+                    name: station.name || 'Unknown Station',
+                    country: station.country || 'Unknown Country'
+                };
+                // Store relevant data in dataset for easy retrieval later
+                Object.keys(stationData).forEach(key => stationItem.dataset[key] = stationData[key]);
+
+                stationItem.innerHTML = `
+                    <h3>${stationData.name}</h3>
+                    <p>${station.tags ? formatTags(station.tags) : station.url_resolved ? 'Stream available' : 'N/A'}</p>
+                `;
+
+                stationItem.addEventListener('click', () => playStation(stationData, stationItem));
+                stationListDiv.appendChild(stationItem);
+
+                // Trigger fade-in animation
+                setTimeout(() => {
+                    stationItem.classList.add('loaded');
+                }, 50 * index); // Staggered delay
+            });
+        }
+
+        /** Plays a given radio station. */
+        function playStation(stationData, stationElement = null) {
+            console.log(`[Playback] Attempting to play: ${stationData.name} from ${stationData.url}`);
+            if (!stationData.url) {
+                alert('This station has no valid stream URL.');
+                console.error(`[Playback Error] No URL found for station: ${stationData.name}`);
+                return;
+            }
+
+            // Remove active class from previous station, if any
+            const previousActive = document.querySelector('.station-item.active');
+            if (previousActive) {
+                previousActive.classList.remove('active');
+            }
+
+            // Add active class to current station element, and scroll into view if needed
+            if (stationElement) {
+                stationElement.classList.add('active');
+            } else {
+                // If playing from favorites/external source, find and highlight the corresponding element
+                const stationItems = document.querySelectorAll('.station-item');
+                stationItems.forEach(item => {
+                    if (item.dataset.url === stationData.url) {
+                        item.classList.add('active');
+                        item.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    }
+                });
+            }
+
+            currentStation = stationData; // Store the full station object
+            audioPlayer.src = currentStation.url;
+            nowPlayingStationEl.textContent = currentStation.name;
+            nowPlayingCountryEl.textContent = `(${currentStation.country})`;
+            favoriteBtn.classList.remove('hidden'); // Show favorite button
+            updateFavoriteButtonState(); // Update its state based on current station
+
+            playPauseBtn.textContent = '⏸️'; // Show pause button
+            playPauseBtn.disabled = false;
+
+            audioPlayer.play().catch(e => {
+                console.error(`[Playback Error] Failed to play ${stationData.name}:`, e);
+                nowPlayingStationEl.textContent = `Error playing: ${currentStation.name}`;
+                nowPlayingCountryEl.textContent = `Try another station.`;
+                playPauseBtn.textContent = '▶️';
+                isPlaying = false;
+                alert(`Could not play station: ${currentStation.name}. This might be due to browser autoplay policies or an invalid stream. Please try again or select another station.`);
+            });
+
+            isPlaying = true;
+            updateMediaSession(currentStation.name, currentStation.country);
+            requestNotificationPermission(); // Request permission after user interaction
+        }
+
+        /** Toggles play/pause state of the current station. */
+        function togglePlayPause() {
+            console.log(`[Playback] Toggling play/pause. Current state: ${audioPlayer.paused ? 'paused' : 'playing'}`);
+            if (!currentStation) {
+                console.warn("[Playback] No station selected to play/pause.");
+                return; // Nothing to play
+            }
+            if (audioPlayer.paused) {
+                audioPlayer.play().then(() => {
+                    playPauseBtn.textContent = '⏸️';
+                    isPlaying = true;
+                    showNowPlayingNotification(); // Show notification on play
+                    console.log("[Playback] Playback resumed.");
+                }).catch(e => {
+                    console.error("[Playback Error] Failed to resume playback:", e);
+                    nowPlayingStationEl.textContent = `Error resuming playback.`;
+                    nowPlayingCountryEl.textContent = '';
+                    alert("Could not resume playback. Browser policies might prevent it without further user interaction.");
+                });
+            } else {
+                audioPlayer.pause();
+                playPauseBtn.textContent = '▶️';
+                isPlaying = false;
+                console.log("[Playback] Playback paused.");
+            }
+        }
+
+        // --- Volume Control ---
+        /** Updates the volume icon based on the current volume level. */
+        function updateVolumeIcon(volume) {
+            if (volume === 0) {
+                volumeIcon.textContent = '🔇';
+            } else if (volume < 0.5) {
+                volumeIcon.textContent = '🔈';
+            } else {
+                volumeIcon.textContent = '🔊';
+            }
+        }
+
+        // --- Country List Features ---
+
+        /** Loads all countries and their station counts from the RadioBrowser API. */
+        async function loadAllCountries() {
+            console.log("[Countries] Loading all countries...");
+            setLoading(allCountriesListDiv, true, 'Loading all countries...');
+            const countries = await fetchData(`${API_BASE_URL}countries`);
+            setLoading(allCountriesListDiv, false);
+
+            // Sort by station count descending
+            allCountries = countries.sort((a, b) => b.stationcount - a.stationcount);
+            console.log(`[Countries] Loaded ${allCountries.length} countries.`);
+
+            renderCountryList(allCountries);
+
+            // Populate datalist for the search input for auto-completion
+            countryDatalist.innerHTML = '';
+            allCountries.forEach(country => {
+                const option = document.createElement('option');
+                option.value = country.name;
+                countryDatalist.appendChild(option);
+            });
+            console.log("[Countries] Datalist populated.");
+        }
+
+        /** Renders the list of countries into the 'allCountriesListDiv'. */
+        function renderCountryList(countriesToRender) {
+            allCountriesListDiv.innerHTML = '';
+            if (countriesToRender.length === 0) {
+                displayMessage(allCountriesListDiv, "No countries found matching your filter.");
+                console.warn("[Countries] No countries to render (filtered to empty).");
+                return;
+            }
+            countriesToRender.forEach((country, index) => {
+                const countryItem = document.createElement('div');
+                countryItem.className = 'country-item';
+                countryItem.textContent = `${country.name} (${country.stationcount} stations)`;
+                countryItem.addEventListener('click', () => {
+                    console.log(`[Countries] Country selected: ${country.name}. Triggering search.`);
+                    countryInput.value = country.name;
+                    toggleSection(SECTIONS.STATIONS_RESULTS); // Switch to results tab
+                    searchStations(); // Trigger search for selected country
+                });
+                allCountriesListDiv.appendChild(countryItem);
+
+                // Trigger fade-in animation
+                setTimeout(() => {
+                    countryItem.classList.add('loaded');
+                }, 50 * index); // Staggered delay
+            });
+            console.log(`[Countries] Rendered ${countriesToRender.length} countries.`);
+        }
+
+        /** Filters the displayed country list based on user input. */
+        function filterCountries() {
+            const filterText = countryFilterInput.value.toLowerCase();
+            console.log(`[Countries Filter] Filtering countries by: "${filterText}"`);
+            const filtered = allCountries.filter(country =>
+                country.name.toLowerCase().includes(filterText)
+            );
+            renderCountryList(filtered);
+        }
+
+        // --- Favorites Functions (using localStorage) ---
+
+        /** Loads favorite stations from localStorage. */
+        function loadFavorites() {
+            try {
+                const storedFavorites = localStorage.getItem('radioFavorites');
+                favorites = storedFavorites ? JSON.parse(storedFavorites) : [];
+                console.log(`[Favorites] Loaded ${favorites.length} favorites from localStorage.`);
+            } catch (e) {
+                console.error("[Favorites Error] Error loading favorites from localStorage:", e);
+                favorites = []; // Reset on error to prevent breaking the app
+            }
+        }
+
+        /** Saves current favorite stations to localStorage. */
+        function saveFavorites() {
+            try {
+                localStorage.setItem('radioFavorites', JSON.stringify(favorites));
+                console.log(`[Favorites] Saved ${favorites.length} favorites to localStorage.`);
+            } catch (e) {
+                console.error("[Favorites Error] Error saving favorites to localStorage:", e);
+            }
+        }
+
+        /** Adds a station to favorites if not already present. */
+        function addFavorite(station) {
+            if (!favorites.some(fav => fav.url === station.url)) {
+                favorites.push(station);
+                saveFavorites();
+                updateFavoriteButtonState();
+                console.log(`[Favorites] Added "${station.name}" to favorites.`);
+                if (activeSection === SECTIONS.FAVORITES) { // Re-render if favorites section is open
+                    renderFavorites();
+                }
+            } else {
+                console.log(`[Favorites] "${station.name}" is already in favorites.`);
+            }
+        }
+
+        /** Removes a station from favorites by its URL. */
+        function removeFavorite(stationUrl) {
+            const initialLength = favorites.length;
+            favorites = favorites.filter(fav => fav.url !== stationUrl);
+            saveFavorites();
+            updateFavoriteButtonState();
+            if (favorites.length < initialLength) {
+                console.log(`[Favorites] Removed station with URL: ${stationUrl}.`);
+            }
+            if (activeSection === SECTIONS.FAVORITES) { // Re-render if favorites section is open
+                renderFavorites();
+            }
+        }
+
+        /** Checks if a station is currently in favorites. */
+        function isFavorite(stationUrl) {
+            return favorites.some(fav => fav.url === stationUrl);
+        }
+
+        /** Updates the visual state of the favorite button (filled/outline star). */
+        function updateFavoriteButtonState() {
+            if (currentStation) {
+                favoriteBtn.classList.remove('hidden');
+                if (isFavorite(currentStation.url)) {
+                    favoriteBtn.classList.add('favorited');
+                    favoriteBtn.title = 'Remove from Favorites';
+                } else {
+                    favoriteBtn.classList.remove('favorited');
+                    favoriteBtn.title = 'Add to Favorites';
+                }
+            } else {
+                favoriteBtn.classList.add('hidden'); // Hide if no station is playing
+            }
+        }
+
+        /** Toggles the favorite status of the currently playing station. */
+        function toggleFavoriteCurrentStation() {
+            if (!currentStation) {
+                console.warn("[Favorites] No current station to favorite/unfavorite.");
+                return;
+            }
+
+            if (isFavorite(currentStation.url)) {
+                removeFavorite(currentStation.url);
+            } else {
+                addFavorite(currentStation);
+            }
+        }
+
+        /** Renders the list of favorite stations. */
+        function renderFavorites() {
+            favoriteStationsListDiv.innerHTML = '';
+            if (favorites.length === 0) {
+                noFavoritesMessage.classList.remove('hidden');
+                displayMessage(favoriteStationsListDiv, "No favorite stations yet. Add some from the search results!");
+                console.log("[Favorites] No favorites to render.");
+                return;
+            }
+            noFavoritesMessage.classList.add('hidden'); // Hide empty message
+            console.log(`[Favorites] Rendering ${favorites.length} favorite stations.`);
+
+            favorites.forEach((station, index) => {
+                const stationItem = document.createElement('div');
+                stationItem.className = 'station-item';
+                stationItem.innerHTML = `
+                    <h3>${station.name}</h3>
+                    <p>${station.country}</p>
+                `;
+                // Set data attributes for replaying
+                stationItem.dataset.url = station.url;
+                stationItem.dataset.name = station.name;
+                stationItem.dataset.country = station.country;
+
+                stationItem.addEventListener('click', () => playStation(station, stationItem));
+                favoriteStationsListDiv.appendChild(stationItem);
+
+                // Trigger fade-in animation
+                setTimeout(() => {
+                    stationItem.classList.add('loaded');
+                }, 50 * index); // Staggered delay
+            });
+        }
+
+        // --- Media Session API (for background controls on mobile/desktop) ---
+        /** Updates the MediaSession metadata for device media controls. */
+        function updateMediaSession(name, country) {
+            if ('mediaSession' in navigator) {
+                console.log(`[MediaSession] Updating metadata: ${name} (${country})`);
+                navigator.mediaSession.metadata = new MediaMetadata({
+                    title: name,
+                    artist: country,
+                    album: 'Global Radio',
+                    artwork: [
+                        { src: 'https://www.radio-browser.info/favicon.ico', sizes: 'any', type: 'image/x-icon' }
+                    ]
+                });
+
+                // Set actions for play/pause buttons on media controls
+                navigator.mediaSession.setActionHandler('play', () => { audioPlayer.play(); console.log("[MediaSession] Play action."); });
+                navigator.mediaSession.setActionHandler('pause', () => { audioPlayer.pause(); console.log("[MediaSession] Pause action."); });
+            }
+        }
+
+        // --- Notification API (for persistent notification with controls) ---
+        let notificationPermissionGranted = false;
+        /** Requests permission for browser notifications. */
+        function requestNotificationPermission() {
+            if (!("Notification" in window)) {
+                console.log("[Notifications] This browser does not support desktop notification.");
+                return;
+            }
+            if (Notification.permission === "granted") {
+                notificationPermissionGranted = true;
+                console.log("[Notifications] Permission already granted.");
+            } else if (Notification.permission !== "denied") {
+                Notification.requestPermission().then(permission => {
+                    if (permission === "granted") {
+                        notificationPermissionGranted = true;
+                        console.log("[Notifications] Permission granted by user.");
+                    } else {
+                        console.log("[Notifications] Permission denied by user.");
+                    }
+                });
+            }
+        }
+
+        /** Shows a persistent "Now Playing" notification. */
+        function showNowPlayingNotification() {
+            if (notificationPermissionGranted && currentStation && isPlaying) {
+                const stationName = currentStation.name;
+                const country = currentStation.country;
+
+                console.log(`[Notifications] Showing now playing: ${stationName} (${country})`);
+                const notification = new Notification('Global Radio Playing', {
+                    body: `Now playing: ${stationName} (${country})`,
+                    icon: 'https://www.radio-browser.info/favicon.ico',
+                    silent: true, // Don't make a sound when updating notification
+                    tag: 'radio-playback' // Helps to replace existing notifications instead of creating new ones
+                });
+            }
+        }
+
+        // --- Event Listeners Initialization ---
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log("[App Init] DOMContentLoaded.");
+            // Load fonts (handled by <link> tag)
+            // Load favorites on application startup
+            loadFavorites();
+
+            // Initialize volume and its icon
+            audioPlayer.volume = volumeSlider.value;
+            updateVolumeIcon(audioPlayer.volume);
+            console.log("[App Init] Audio volume initialized to:", audioPlayer.volume);
+
+            // Add event listeners for section toggles (tab-like navigation)
+            showStationsResultsBtn.addEventListener('click', () => toggleSection(SECTIONS.STATIONS_RESULTS));
+            showCountriesSectionBtn.addEventListener('click', () => toggleSection(SECTIONS.COUNTRIES));
+            showFavoritesSectionBtn.addEventListener('click', () => toggleSection(SECTIONS.FAVORITES));
+
+            // Event listeners for the Search bar
+            searchBtn.addEventListener('click', searchStations);
+            countryInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    searchStations();
+                }
+            });
+
+            // Event listener for Country list filtering
+            countryFilterInput.addEventListener('input', filterCountries);
+
+            // Event listeners for the Player controls
+            playPauseBtn.addEventListener('click', togglePlayPause);
+            volumeSlider.addEventListener('input', () => {
+                audioPlayer.volume = volumeSlider.value;
+                updateVolumeIcon(audioPlayer.volume);
+            });
+            favoriteBtn.addEventListener('click', toggleFavoriteCurrentStation);
+
+            // Event listeners for the Audio Player itself
+            audioPlayer.addEventListener('play', () => {
+                playPauseBtn.textContent = '⏸️'; // Change button to pause icon
+                isPlaying = true;
+                showNowPlayingNotification();
+                console.log("[Audio Event] Playback started.");
+            });
+
+            audioPlayer.addEventListener('pause', () => {
+                playPauseBtn.textContent = '▶️'; // Change button to play icon
+                isPlaying = false;
+                console.log("[Audio Event] Playback paused.");
+            });
+
+            audioPlayer.addEventListener('error', (e) => {
+                console.error('[Audio Event] Audio Error:', e);
+                nowPlayingStationEl.textContent = 'Error playing station.';
+                nowPlayingCountryEl.textContent = 'Try another.';
+                playPauseBtn.textContent = '▶️';
+                isPlaying = false;
+                alert('There was an error playing this station. It might be unavailable or have an unsupported format.');
+            });
+
+            // Initially activate the stations results section
+            toggleSection(SECTIONS.STATIONS_RESULTS);
+        });
+    </script>
+</body>
+</html>
